@@ -42,6 +42,11 @@ struct host_controller_data {
     void *cm_per;
     void *pointer_mem;
 
+    /* Variables del display LCD */
+    struct timer_list lcd_timer;
+    uint8_t           lcd_digitos[3]; /* [0]=Dígito 1 (izq), [1]=Dígito 2, [2]=Dígito 3 (der) */
+    uint8_t           lcd_estado;     /* 0..7 (4 COM x 2 fases) */
+
     /* Variables del tacómetro */
     unsigned long pulsos;        // Contador de flancos de subida detectados
     uint16_t rpm_anterior;       // Muestra anterior para la media móvil
@@ -62,5 +67,9 @@ void tacometro_timer_callback(struct timer_list *t);
 
 int tacometro_init_hw(struct platform_device *pdev);
 void tacometro_cleanup_hw(void);
+
+int  lcd_init(void);
+void lcd_exit(void);
+void lcd_actualizar_valor(uint16_t dato_codificado);
 
 #endif /* DRIVER_COMMON_H */

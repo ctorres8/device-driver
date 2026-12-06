@@ -61,6 +61,21 @@
  * ========================================================= */
 #define MI_PIN_GPIO                         12          // Entrada del fotodiodo (GPIO2_12)
 
-/* Espacio reservado para los pines del Display LCD cuando los definamos */
+/* Mapeo sugerido en GPIO2 (evitando GPIO2_12 del tacómetro) */
+#define LCD_PIN1_BIT   (1U << 6)   /* 3C, 3B, 3A */
+#define LCD_PIN2_BIT   (1U << 7)   /* 3D, 3E, 3G, 3F */
+#define LCD_PIN3_BIT   (1U << 8)   /* 2C, 2B, 2A */
+#define LCD_PIN4_BIT   (1U << 9)   /* 2D, 2E, 2G, 2F */
+#define LCD_PIN5_BIT   (1U << 10)  /* 1C, 1B, 1A */
+#define LCD_PIN6_BIT   (1U << 11)  /* 1D, 1E, 1G, 1F */
+
+#define LCD_COM4_BIT   (1U << 13)  /* Pin 7  del LCD */
+#define LCD_COM3_BIT   (1U << 14)  /* Pin 8  del LCD */
+#define LCD_COM2_BIT   (1U << 15)  /* Pin 9  del LCD */
+#define LCD_COM1_BIT   (1U << 16)  /* Pin 10 del LCD */
+
+#define LCD_SEG_MASK   (LCD_PIN1_BIT | LCD_PIN2_BIT | LCD_PIN3_BIT | LCD_PIN4_BIT | LCD_PIN5_BIT | LCD_PIN6_BIT)
+#define LCD_COM_MASK   (LCD_COM1_BIT | LCD_COM2_BIT | LCD_COM3_BIT | LCD_COM4_BIT)
+#define LCD_ALL_MASK   (LCD_SEG_MASK | LCD_COM_MASK)
 
 #endif /* HW_REGS_H */

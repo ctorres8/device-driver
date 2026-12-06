@@ -37,3 +37,7 @@ sudo rmmod mi_driver
 
 # Limpiar archivos generados
 make clean
+```
+
+# Autor
+Cristian Torres

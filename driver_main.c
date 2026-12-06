@@ -107,9 +107,10 @@ static int probe_function(struct platform_device *pdev)
         return ret;
     }
 
-    /* (Próximo paso: acá llamaremos a display_lcd_init_hw()) */
+    /* 4. Inicializo el LCD */
+    lcd_init();
 
-    /* 4. Creo el nodo /dev/DISPLAY ahora que el hardware está listo */
+    /* 5. Creo el nodo /dev/DISPLAY ahora que el hardware está listo */
     if (IS_ERR(device_create(cl, &pdev->dev, dev_number, NULL, DEVICE_NAME)))
     {
         printk(KERN_ERR "[PROBE] No se pudo crear el dispositivo /dev/%s\n", DEVICE_NAME);
@@ -140,7 +141,8 @@ static int remove_function(struct platform_device *pdev)
     /* 2. Limpio los recursos del tacómetro (timer, IRQ y flags) */
     tacometro_cleanup_hw();
 
-    /* (Próximo paso: acá llamaremos a display_lcd_cleanup_hw()) */
+    /* 3. Limpio todos los recursos del LCD */
+    lcd_exit();
 
     /* 3. Desmapeo las direcciones virtuales de memoria */
     if (Host_Controller.pointer_mem)

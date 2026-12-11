@@ -19,7 +19,7 @@ El módulo gestiona la medición de velocidad angular (RPM) mediante un fotodiod
 - [x] Estructura base del Char Driver + Platform Driver compatible con Device Tree (`ACME,XJ46-td3_v0`).
 - [x] Modularización en múltiples archivos `.c` / `.h`.
 - [x] Bloque tacómetro: interrupción por flanco de subida, timer periódico de 2 s, media móvil y lectura mediante `read()`.
-- [ ] Bloque Display LCD sin controlador (`display_lcd.c` y `write()`).
+- [x] Bloque Display LCD sin controlador (`display_lcd.c` y `write()`).
 - [ ] Device Tree Overlay (`.dts`) y pruebas integrales en BeagleBone Black.
 
 ## Compilación y uso

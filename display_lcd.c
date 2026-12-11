@@ -96,7 +96,6 @@ static uint32_t calcular_mascara_segmentos(uint8_t com_idx, uint8_t s1, uint8_t 
 */
 static void lcd_timer_callback(struct timer_list *t)
 {
-    unsigned long flags;
     uint8_t s1, s2, s3;
     uint8_t com_idx, fase;
     uint32_t com_bit, seg_on, seg_off;
@@ -160,7 +159,6 @@ static void lcd_timer_callback(struct timer_list *t)
  */
 void lcd_actualizar_valor(uint16_t dato_codificado)
 {
-    unsigned long flags;
     uint8_t d1, d2, d3;
     uint16_t val;
 

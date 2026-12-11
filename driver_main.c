@@ -115,6 +115,7 @@ static int probe_function(struct platform_device *pdev)
     {
         printk(KERN_ERR "[PROBE] No se pudo crear el dispositivo /dev/%s\n", DEVICE_NAME);
         tacometro_cleanup_hw();
+        lcd_exit();
         iounmap(Host_Controller.pointer_mem);
         iounmap(Host_Controller.cm_per);
         Host_Controller.pointer_mem = NULL;
